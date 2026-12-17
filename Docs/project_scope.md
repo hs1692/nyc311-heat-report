@@ -84,6 +84,16 @@ Azure Automation
 
 ---
 
+## API Validation Status
+
+The initial API notebook validated connectivity and HPD Heat/Hot Water filtering. The response was normalized to the 23 selected fields, including optional fields absent from the JSON response.
+
+Pagination was tested using two 100-record batches ordered by creation date and unique key. The batches had no overlapping complaint IDs in the recorded test.
+
+This is an exploratory validation, not a production extraction guarantee. Offset pagination against a changing dataset can shift records between pages. Reusable extraction, automated regression tests and incremental refresh remain pending.
+
+---
+
 ## Expected Business Questions
 
 Examples include:
