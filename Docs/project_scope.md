@@ -92,6 +92,20 @@ Pagination was tested using two 100-record batches ordered by creation date and 
 
 This is an exploratory validation, not a production extraction guarantee. Offset pagination against a changing dataset can shift records between pages. Reusable extraction, automated regression tests and incremental refresh remain pending.
 
+A bounded extractor and nine offline regression tests are proposed in [PR #2](https://github.com/hs1692/nyc311-heat-report/pull/2), which remains unmerged. The notebook's saved outputs are historical evidence, not a fresh reproducibility or live completeness test.
+
+### Notebook reproducibility and output review (before promoting v2)
+
+The following is a review checklist, not a completed test run. It addresses the notebook and environment review outstanding in [draft PR #1](https://github.com/hs1692/nyc311-heat-report/pull/1).
+
+- Record the Python version and platform used; select the project environment as the Jupyter kernel. The current `requirements.txt` includes a Windows-specific package (`pywinpty`), so verify installation on the intended platform rather than assuming the frozen list is portable.
+- Open `notebooks/01_api_test.ipynb` from a clean checkout and check that all imports and relative paths resolve without relying on the original computer's absolute paths. Do not download or commit raw CSV files to satisfy this check.
+- Review saved cell outputs before publication: the notebook currently includes a local interpreter path and individual API response records. Keep public evidence to scope, query parameters without secrets, row/field counts and duplicate counts; clear row-level outputs and machine-specific paths. Check source and outputs for credentials. Clearing outputs does not remove prior Git history.
+- For the eventual bounded validation, restart the kernel and execute only the agreed small historical-window exercise in [issue #3](https://github.com/hs1692/nyc311-heat-report/issues/3). Record the date, Python version, 23 normalized fields, distinct ID count and termination reason. Do not treat a page cap as completeness.
+- Review the final diff for raw records, generated notebooks/checkpoints, data exports or machine-specific configuration. Preserve the legacy SQL/Tableau workflow and keep staging, retries and production refresh out of this review.
+
+Acceptance: a reviewer can identify the environment and reach the notebook without personal paths; the saved notebook contains no row-level/credential outputs; the bounded exercise and any failing checks are explicitly recorded before requesting a merge. The checklist itself does not execute code, modify notebook outputs, or contact the API.
+
 ---
 
 ## Expected Business Questions
